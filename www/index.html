@@ -110,8 +110,8 @@ button{font-family:inherit}
 .rest-banner h2{font-size:56px;color:var(--chalk);margin:6px 0 10px;text-transform:uppercase}
 .rest-banner p{max-width:34ch;line-height:1.5;margin:0}
 #view-workout .topbar{padding-top:26px}
-#workout-day-title{font:900 44px/.95 var(--display);text-transform:uppercase;color:var(--chalk);cursor:pointer;max-width:75%}
-#workout-day-title small{font:500 14px var(--body);text-transform:none;color:rgba(239,233,220,.75);letter-spacing:0;white-space:nowrap}
+.topbar #workout-day-title{font:900 44px/.95 var(--display);letter-spacing:.005em;text-transform:uppercase;color:var(--chalk);cursor:pointer;max-width:75%}
+.topbar #workout-day-title small{font:500 14px var(--body);text-transform:none;color:rgba(239,233,220,.75);letter-spacing:0;white-space:nowrap}
 #workout-progress-lbl{font-size:14px;color:var(--chalk);white-space:nowrap}
 .pb-list .pb-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:15px}
 .pb-list .pb-row:last-child{border-bottom:0}
@@ -779,8 +779,8 @@ function renderHistory(){
     div.innerHTML = `
       <div class="hist-day-head" data-histtoggle="${i}">
         <div>
-          <div class="title">${s.day} — ${prettyDate(s.date)}</div>
-          <div class="sub">${s.entries.length} exercises logged</div>
+          <div class="title">${esc(dayLabel(s.day))}</div>
+          <div class="sub">${prettyDate(s.date)}, ${s.entries.length?s.entries.length+" exercises logged":"cardio logged"}${s.cardio&&s.cardio.done&&s.cardio.min?", "+s.cardio.min+" min cardio":""}</div>
         </div>
         <span class="chev">›</span>
       </div>
